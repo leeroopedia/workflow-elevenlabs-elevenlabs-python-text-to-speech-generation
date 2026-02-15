@@ -1,0 +1,54 @@
+# Default configuration for ElevenLabs Text-to-Speech Generation
+#
+# Override any of these values via CLI flags or a custom config file.
+
+# Client settings
+client:
+  # API key (set via ELEVENLABS_API_KEY env var or override here)
+  api_key: null
+  # Timeout in seconds for API requests
+  timeout: 240
+
+# Voice settings
+voice:
+  # Voice ID to use. Common defaults:
+  #   "JBFqnCBsd6RMkjVDRZzb"  - George (narrative)
+  #   "EXAVITQu4vr4xnSDxMaL"  - Sarah (soft)
+  #   "21m00Tcm4TlvDq8ikWAM"  - Rachel (calm)
+  # Set to null to search by name instead
+  voice_id: null
+  # Search for a voice by name (used when voice_id is null)
+  search_name: "Sarah"
+  # Override voice settings (null = use voice defaults)
+  settings:
+    stability: null
+    similarity_boost: null
+    style: null
+    use_speaker_boost: null
+
+# Model settings
+model:
+  # Model ID options:
+  #   "eleven_v3"               - Best quality, 70+ languages, dramatic delivery
+  #   "eleven_multilingual_v2"  - Stable, accurate accents, 29 languages
+  #   "eleven_flash_v2_5"      - Ultra-low latency, 50% lower cost
+  #   "eleven_turbo_v2_5"      - Balanced quality and speed
+  model_id: "eleven_multilingual_v2"
+
+# Output settings
+output:
+  # Output format: mp3_22050_32, mp3_44100_64, mp3_44100_96,
+  #   mp3_44100_128, mp3_44100_192, pcm_16000, pcm_22050,
+  #   pcm_24000, pcm_44100, ulaw_8000
+  format: "mp3_44100_128"
+  # Where to save generated audio (null = don't save, just play)
+  file: "output/speech.mp3"
+
+# Generation settings
+generation:
+  # Mode: "batch" (full audio) or "stream" (progressive chunks)
+  mode: "batch"
+  # Optional language code (ISO 639-1), e.g. "en", "es", "fr"
+  language_code: null
+  # Random seed for reproducibility (null = random)
+  seed: null
